@@ -1,0 +1,80 @@
+================================================================================
+LocalStreamTV - Guía de Ubicación de Videos (Memoria Interna y USB)
+================================================================================
+
+1. MEMORIA INTERNA DEL TV BOX
+--------------------------------------------------------------------------------
+Ruta exacta en el equipo:
+  /storage/emulated/0/LocalStreamTV/
+
+(En el explorador de archivos del TV Box normalmente aparece como:
+ "Almacenamiento interno/LocalStreamTV/")
+
+Nota: La aplicación crea esta carpeta automáticamente al abrirse por primera
+vez, junto con un archivo vacío ".nomedia" para evitar que otros reproductores
+o galerías indexen tus videos.
+
+Ejemplo de estructura en Memoria Interna:
+  /storage/emulated/0/LocalStreamTV/
+  ├── .nomedia
+  ├── video_suelto.mp4                -> Aparece en la categoría "General"
+  ├── Películas/
+  │   ├── accion_01.mp4               -> Categoría "Películas"
+  │   └── comedia_02.mkv              -> Categoría "Películas"
+  ├── Series/
+  │   └── Capitulo_01.mp4             -> Categoría "Series"
+  └── Documentales/
+      └── naturaleza.webm             -> Categoría "Documentales"
+
+
+2. MEMORIA USB (DETECCIÓN AUTOMÁTICA EN CALIENTE)
+--------------------------------------------------------------------------------
+Al conectar una memoria USB, LocalStreamTV la detecta automáticamente y busca
+en el siguiente orden:
+
+  Opción A (Recomendada si usas el USB para más cosas):
+    Crea una carpeta llamada "LocalStreamTV" en la raíz del USB y coloca tus
+    subcarpetas y videos dentro:
+      <Raíz del USB>/LocalStreamTV/
+      ├── Películas/
+      │   └── estreno.mp4             -> Se unifica en la categoría "Películas"
+      ├── Infantiles/
+      │   └── dibujo.mp4              -> Categoría "Infantiles"
+      └── clip_suelto.mp4             -> Categoría "General"
+
+  Opción B (USB dedicado solo a videos):
+    Si NO existe la carpeta "LocalStreamTV" en el USB, la app escanea
+    directamente la raíz del USB:
+      <Raíz del USB>/
+      ├── Deportes/
+      │   └── partido.mp4             -> Categoría "Deportes"
+      └── video_raiz.avi              -> Categoría "General"
+
+
+3. REGLAS IMPORTANTES DE ORGANIZACIÓN
+--------------------------------------------------------------------------------
+- Subcarpetas = Categorías / Canales:
+  Cada subcarpeta se convierte automáticamente en una categoría con el nombre
+  exacto de la carpeta (también soporta subcarpetas anidadas dentro de esa
+  categoría).
+
+- Unificación Interna + USB:
+  Si tienes una carpeta con el mismo nombre en la memoria interna y en el USB
+  (por ejemplo "Películas" en ambos), LocalStreamTV unifica todos sus videos
+  dentro de la misma categoría.
+
+- Videos sueltos en la raíz:
+  Cualquier video colocado directamente en la raíz (sin subcarpeta) se agrupa
+  en la categoría "General".
+
+- Formatos de video soportados:
+  .mp4, .mkv, .avi, .mov, .webm
+
+
+4. PERMISO DE ALMACENAMIENTO POR ADB (ANDROID 12 / API 31)
+--------------------------------------------------------------------------------
+Para que el TV Box pueda leer tanto la memoria interna como memorias USB sin
+restricciones:
+
+  adb shell appops set com.localstream.tv MANAGE_EXTERNAL_STORAGE allow
+================================================================================

@@ -1,0 +1,8 @@
+# 1. Instalar el APK en el TV Box
+adb install -r "c:\Users\Samir\Desktop\app_video\app\build\outputs\apk\debug\app-debug.apk"
+
+# 2. Otorgar permiso de acceso total al almacenamiento (Android 12 / API 31)
+adb shell appops set com.localstream.tv MANAGE_EXTERNAL_STORAGE allow
+
+# (Opcional) Otorgar también READ_EXTERNAL_STORAGE de forma inmediata
+adb shell pm grant com.localstream.tv android.permission.READ_EXTERNAL_STORAGE

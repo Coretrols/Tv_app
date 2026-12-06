@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_main.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_pin_gate.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_pin_gate.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_live_tv.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_live_tv.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_video_card.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_video_card.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_vod_catalog.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_catalog.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_vod_player.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_player.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_category_row.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_category_row.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_manual_channel.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_manual_channel.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_setup_wizard.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_setup_wizard.xml"
+    }
+]

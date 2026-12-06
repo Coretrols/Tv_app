@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_gradient"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:id="@+id/txtPinTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="LocalStreamTV Bloqueado"
+        android:textColor="@color/tv_text_primary"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/txtPinSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Ingresa tu PIN de 4 dígitos"
+        android:textColor="@color/tv_text_secondary"
+        android:textSize="15sp" />
+
+    <!-- 4-Digit PIN Slots -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/pinSlot1"
+            android:layout_width="60dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/selector_pin_slot"
+            android:gravity="center"
+            android:textColor="@color/tv_accent_cyan"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pinSlot2"
+            android:layout_width="60dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/selector_pin_slot"
+            android:gravity="center"
+            android:textColor="@color/tv_accent_cyan"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pinSlot3"
+            android:layout_width="60dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/selector_pin_slot"
+            android:gravity="center"
+            android:textColor="@color/tv_accent_cyan"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pinSlot4"
+            android:layout_width="60dp"
+            android:layout_height="64dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/selector_pin_slot"
+            android:gravity="center"
+            android:textColor="@color/tv_accent_cyan"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtPinError"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="PIN incorrecto"
+        android:textColor="@color/tv_accent_red"
+        android:textSize="14sp"
+        android:visibility="invisible" />
+
+    <!-- On-Screen D-Pad 3x4 Numeric Keypad -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:columnCount="3"
+        android:rowCount="4">
+
+        <Button android:id="@+id/key1" style="@style/TvPinKey" android:text="1" />
+        <Button android:id="@+id/key2" style="@style/TvPinKey" android:text="2" />
+        <Button android:id="@+id/key3" style="@style/TvPinKey" android:text="3" />
+
+        <Button android:id="@+id/key4" style="@style/TvPinKey" android:text="4" />
+        <Button android:id="@+id/key5" style="@style/TvPinKey" android:text="5" />
+        <Button android:id="@+id/key6" style="@style/TvPinKey" android:text="6" />
+
+        <Button android:id="@+id/key7" style="@style/TvPinKey" android:text="7" />
+        <Button android:id="@+id/key8" style="@style/TvPinKey" android:text="8" />
+        <Button android:id="@+id/key9" style="@style/TvPinKey" android:text="9" />
+
+        <Button
+            android:id="@+id/keyBackspace"
+            style="@style/TvPinKey"
+            android:text="⌫"
+            android:textSize="20sp" />
+
+        <Button android:id="@+id/key0" style="@style/TvPinKey" android:text="0" />
+
+        <Button
+            android:id="@+id/keyConfirm"
+            style="@style/TvPinKey"
+            android:background="@drawable/selector_tv_button_primary"
+            android:text="OK"
+            android:textColor="#06101C"
+            android:textSize="18sp" />
+    </GridLayout>
+</LinearLayout>
