@@ -2,10 +2,10 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_activated="true">
         <shape>
-            <solid android:color="#1E293B" />
+            <solid android:color="#28213D" />
             <stroke
                 android:width="2dp"
-                android:color="@color/tv_accent_cyan" />
+                android:color="@color/tv_accent_orange" />
             <corners android:radius="10dp" />
         </shape>
     </item>

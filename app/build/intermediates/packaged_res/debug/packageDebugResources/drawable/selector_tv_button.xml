@@ -2,19 +2,19 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">
         <shape>
-            <solid android:color="#23375A" />
+            <solid android:color="#2E2744" />
             <stroke
                 android:width="2.5dp"
-                android:color="@color/tv_accent_cyan" />
+                android:color="@color/tv_accent_orange" />
             <corners android:radius="10dp" />
         </shape>
     </item>
     <item android:state_selected="true">
         <shape>
-            <solid android:color="#1E3A5F" />
+            <solid android:color="#38FF6B1A" />
             <stroke
                 android:width="2dp"
-                android:color="@color/tv_accent_blue" />
+                android:color="@color/tv_accent_orange" />
             <corners android:radius="10dp" />
         </shape>
     </item>

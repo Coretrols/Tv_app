@@ -4,286 +4,642 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen_gradient"
-    android:orientation="vertical"
-    android:paddingStart="40dp"
-    android:paddingTop="28dp"
-    android:paddingEnd="40dp"
-    android:paddingBottom="24dp">
+    android:orientation="horizontal">
 
-    <!-- Top Header -->
+    <!-- MagisTV-style Left Sidebar Navigation Rail -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:id="@+id/sidebarContainer"
+        android:layout_width="216dp"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_sidebar"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="22dp">
 
+        <!-- Brand Logo -->
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="Logo LocalStreamTV"
+                android:src="@drawable/ic_app_icon" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="10dp"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="LocalStream"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TV"
+                        android:textColor="@color/tv_accent_orange"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="LocalStreamTV"
-                    android:textColor="@color/tv_text_primary"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/badgeUsb"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:background="@drawable/bg_pill_usb"
-                    android:paddingStart="10dp"
-                    android:paddingTop="3dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="3dp"
-                    android:text="USB ACTIVO"
-                    android:textColor="#BBF7D0"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    android:visibility="gone" />
-
-                <ProgressBar
-                    android:id="@+id/progressScan"
-                    style="?android:attr/progressBarStyleSmall"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="12dp"
-                    android:visibility="gone" />
+                    android:text="TV Local • USB"
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="11sp" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Primary Navigation Items -->
+        <LinearLayout
+            android:id="@+id/navHome"
+            style="@style/TvSidebarItem"
+            android:nextFocusDown="@id/navLiveTv">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Inicio"
+                android:src="@drawable/ic_home" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Inicio"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navLiveTv"
+            style="@style/TvSidebarItem"
+            android:nextFocusDown="@id/navVideos"
+            android:nextFocusUp="@id/navHome">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="TV en Vivo"
+                android:src="@drawable/ic_live_tv" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="TV en Vivo"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtSidebarLiveCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_live"
+                android:paddingStart="7dp"
+                android:paddingTop="1dp"
+                android:paddingEnd="7dp"
+                android:paddingBottom="1dp"
+                android:text="5"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navVideos"
+            style="@style/TvSidebarItem"
+            android:nextFocusDown="@id/navFolders"
+            android:nextFocusUp="@id/navLiveTv">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Videos"
+                android:src="@drawable/ic_vod_movies" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Videos"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navFolders"
+            style="@style/TvSidebarItem"
+            android:nextFocusDown="@id/navRescan"
+            android:nextFocusUp="@id/navVideos">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Carpetas"
+                android:src="@drawable/ic_folder" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="Carpetas"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="10dp"
+            android:background="#22FFFFFF" />
+
+        <!-- Bottom Discreet Utilities -->
+        <LinearLayout
+            android:id="@+id/navRescan"
+            style="@style/TvSidebarItem"
+            android:nextFocusDown="@id/navSettings"
+            android:nextFocusUp="@id/navFolders">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Reescanear"
+                android:src="@drawable/ic_refresh" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Reescanear"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            style="@style/TvSidebarItem"
+            android:layout_marginBottom="0dp"
+            android:nextFocusUp="@id/navRescan">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Configuración"
+                android:src="@drawable/ic_settings" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Configuración"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Right Main Content Stage -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="28dp"
+        android:paddingBottom="16dp">
+
+        <!-- Top Status Bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtSectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Inicio"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/badgeUsb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_pill_usb"
+                android:paddingStart="9dp"
+                android:paddingTop="3dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="3dp"
+                android:text="USB ACTIVO"
+                android:textColor="#BBF7D0"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/progressScan"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginStart="10dp"
+                android:visibility="gone" />
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
             <TextView
                 android:id="@+id/txtStatusSummary"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Escaneando almacenamiento…"
+                android:layout_marginEnd="16dp"
+                android:text="5 canales • 0 carpetas • 0 videos"
                 android:textColor="@color/tv_text_secondary"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
+
+            <TextClock
+                android:id="@+id/txtClock"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="hh:mm a"
+                android:format24Hour="HH:mm"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Discreet Rescan & Settings buttons -->
-        <Button
-            android:id="@+id/btnRescan"
-            style="@style/TvButton"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:layout_marginEnd="12dp"
-            android:drawableStart="@drawable/ic_refresh"
-            android:drawablePadding="8dp"
-            android:nextFocusDown="@id/cardVod"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:text="Reescanear"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnSettings"
-            style="@style/TvButton"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:drawableStart="@drawable/ic_settings"
-            android:drawablePadding="8dp"
-            android:nextFocusDown="@id/cardVod"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:text="Configuración"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <!-- Storage Permission Alert Banner (shown only when permission is missing) -->
-    <LinearLayout
-        android:id="@+id/permissionBanner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_osd_panel"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="14dp"
-        android:visibility="gone">
-
-        <TextView
-            android:layout_width="0dp"
+        <!-- Storage Permission Banner (shown only if MANAGE_EXTERNAL_STORAGE is missing) -->
+        <LinearLayout
+            android:id="@+id/permissionBanner"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Se requiere permiso de acceso a archivos para escanear /LocalStreamTV y memorias USB."
-            android:textColor="@color/tv_accent_amber"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/btnGrantPermission"
-            style="@style/TvButtonPrimary"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:layout_marginStart="16dp"
-            android:text="Otorgar Permiso"
-            android:textSize="13sp" />
-    </LinearLayout>
-
-    <!-- Main Hero Navigation Cards -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:paddingTop="16dp"
-        android:paddingBottom="16dp">
-
-        <!-- Card 1: TV en Vivo -->
-        <LinearLayout
-            android:id="@+id/cardLiveTv"
-            android:layout_width="0dp"
-            android:layout_height="260dp"
-            android:layout_marginEnd="20dp"
-            android:layout_weight="1"
-            android:background="@drawable/selector_tv_card"
-            android:clickable="true"
-            android:focusable="true"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_osd_panel"
             android:gravity="center_vertical"
-            android:nextFocusRight="@id/cardVod"
-            android:nextFocusUp="@id/btnRescan"
-            android:orientation="vertical"
-            android:padding="30dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
-                    android:contentDescription="TV en Vivo"
-                    android:src="@drawable/ic_live_tv" />
-
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pill_live"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="● EN VIVO"
-                    android:textColor="#FFFFFF"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:visibility="gone">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="TV en Vivo"
-                android:textColor="@color/tv_text_primary"
-                android:textSize="30sp"
-                android:textStyle="bold" />
+                android:layout_weight="1"
+                android:text="Se requiere permiso de acceso a archivos para leer /LocalStreamTV y memorias USB."
+                android:textColor="@color/tv_accent_gold"
+                android:textSize="13sp" />
 
-            <TextView
-                android:id="@+id/txtLiveSubtitle"
+            <Button
+                android:id="@+id/btnGrantPermission"
+                style="@style/TvButtonPrimary"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="4dp"
-                android:text="5 canales lineales en tiempo real"
-                android:textColor="@color/tv_text_secondary"
-                android:textSize="15sp" />
+                android:layout_height="38dp"
+                android:layout_marginStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:text="Otorgar Permiso"
+                android:textSize="12sp" />
         </LinearLayout>
 
-        <!-- Card 2: Videos (VOD) -->
-        <LinearLayout
-            android:id="@+id/cardVod"
-            android:layout_width="0dp"
-            android:layout_height="260dp"
-            android:layout_marginStart="20dp"
-            android:layout_weight="1"
-            android:background="@drawable/selector_tv_card"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center_vertical"
-            android:nextFocusLeft="@id/cardLiveTv"
-            android:nextFocusUp="@id/btnSettings"
-            android:orientation="vertical"
-            android:padding="30dp">
+        <!-- Dynamic Content Panes -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
 
-            <LinearLayout
+            <!-- PANE 1: HOME (Hero Spotlight + Live Channels Row + Category Shelves) -->
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/paneHome"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_height="match_parent"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:fillViewport="true">
 
-                <ImageView
-                    android:layout_width="54dp"
-                    android:layout_height="54dp"
-                    android:contentDescription="Videos"
-                    android:src="@drawable/ic_vod_movies" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingBottom="24dp">
 
-                <Space
-                    android:layout_width="0dp"
-                    android:layout_height="1dp"
-                    android:layout_weight="1" />
+                    <!-- MagisTV Featured Hero Spotlight Banner -->
+                    <FrameLayout
+                        android:id="@+id/heroBanner"
+                        android:layout_width="match_parent"
+                        android:layout_height="210dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="@drawable/bg_hero_card">
+
+                        <ImageView
+                            android:id="@+id/imgHeroBackdrop"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="Destacado en vivo"
+                            android:scaleType="centerCrop" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_hero_scrim" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:orientation="vertical"
+                            android:paddingStart="26dp"
+                            android:paddingEnd="26dp">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/txtHeroLiveBadge"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="@drawable/bg_pill_live"
+                                    android:paddingStart="10dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="10dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="● EN VIVO • CH 01"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/txtHeroCategory"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:text="TV Local"
+                                    android:textColor="@color/tv_accent_gold"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/txtHeroTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Tu TV en Vivo y Catálogo Local"
+                                android:textColor="@color/tv_text_primary"
+                                android:textSize="26sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtHeroSubtitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="Canales continuos en tiempo real desde memoria interna y USB"
+                                android:textColor="@color/tv_text_secondary"
+                                android:textSize="14sp" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="16dp"
+                                android:orientation="horizontal">
+
+                                <Button
+                                    android:id="@+id/btnHeroWatchLive"
+                                    style="@style/TvButtonPrimary"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="44dp"
+                                    android:layout_marginEnd="12dp"
+                                    android:drawableStart="@drawable/ic_play"
+                                    android:drawablePadding="8dp"
+                                    android:nextFocusLeft="@id/navHome"
+                                    android:paddingStart="20dp"
+                                    android:paddingEnd="22dp"
+                                    android:text="Ver TV en Vivo" />
+
+                                <Button
+                                    android:id="@+id/btnHeroBrowseVod"
+                                    style="@style/TvButton"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="44dp"
+                                    android:paddingStart="18dp"
+                                    android:paddingEnd="18dp"
+                                    android:text="Explorar Videos" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- Row 1: Live Channels Strip -->
+                    <LinearLayout
+                        android:id="@+id/homeLiveSection"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="20dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Canales en Vivo"
+                                android:textColor="@color/tv_text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtHomeLiveHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Transmisión continua en tiempo real"
+                                android:textColor="@color/tv_accent_orange"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvHomeLiveChannels"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:nestedScrollingEnabled="false"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp" />
+                    </LinearLayout>
+
+                    <!-- Rows 2+: VOD Category Shelves -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvHomeCategories"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:nestedScrollingEnabled="false" />
+
+                    <!-- Home Empty Hint -->
+                    <LinearLayout
+                        android:id="@+id/homeEmptyHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_osd_panel"
+                        android:orientation="vertical"
+                        android:padding="22dp"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Aún no hay videos en tu biblioteca"
+                            android:textColor="@color/tv_text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Copia tus carpetas de videos (.mp4, .mkv, .avi, .mov, .webm) en /storage/emulated/0/LocalStreamTV/ o conecta una memoria USB."
+                            android:textColor="@color/tv_text_secondary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- PANE 2: VIDEOS (MagisTV Category Filter Tabs + 4-Column Poster/Video Grid) -->
+            <LinearLayout
+                android:id="@+id/paneVideos"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCategoryChips"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:layout_marginBottom="12dp"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvVodGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="18dp" />
 
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/selector_tv_button"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="BAJO DEMANDA"
-                    android:textColor="@color/tv_accent_cyan"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:id="@+id/txtVideosEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="No se encontraron videos en memoria interna ni USB."
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:text="Videos"
-                android:textColor="@color/tv_text_primary"
-                android:textSize="30sp"
-                android:textStyle="bold" />
+            <!-- PANE 3: FOLDERS / CATEGORIES -->
+            <LinearLayout
+                android:id="@+id/paneFolders"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <TextView
-                android:id="@+id/txtVodSubtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:lineSpacingExtra="4dp"
-                android:text="Catálogo por carpetas con controles completos"
-                android:textColor="@color/tv_text_secondary"
-                android:textSize="15sp" />
-        </LinearLayout>
+                <TextView
+                    android:id="@+id/txtFoldersSourceInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:text="Interno: /storage/emulated/0/LocalStreamTV/"
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="13sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvFoldersGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:paddingBottom="18dp" />
+
+                <TextView
+                    android:id="@+id/txtFoldersEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Sin carpetas con videos detectadas todavía."
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
     </LinearLayout>
-
-    <!-- Bottom Remote Navigation Hint -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Control remoto: ◄ ► Elegir sección  •  OK Entrar  •  ▲ Configuración / Reescanear"
-        android:textColor="@color/tv_text_secondary"
-        android:textSize="13sp" />
 </LinearLayout>

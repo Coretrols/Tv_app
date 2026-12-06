@@ -20,6 +20,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.localstream.tv.LocalStreamApp
 import com.localstream.tv.data.LiveChannel
 import com.localstream.tv.databinding.ActivityLiveTvBinding
@@ -40,6 +41,9 @@ class LiveTvActivity : AppCompatActivity() {
     private var channels: List<LiveChannel> = emptyList()
     private var currentChannelIndex: Int = 0
     private var activeChannelNumber: Int = 1
+    private var isGuideOpen: Boolean = false
+
+    private lateinit var guideAdapter: ChannelGuideAdapter
 
     private val uiHandler = Handler(Looper.getMainLooper())
     private val numericBuffer = StringBuilder()
@@ -104,7 +108,15 @@ class LiveTvActivity : AppCompatActivity() {
         binding.playerView.isFocusable = false
         binding.playerView.isFocusableInTouchMode = false
 
-        activeChannelNumber = app.prefs.lastWatchedChannel
+        val requestedChannel = intent.getIntExtra(EXTRA_CHANNEL_NUMBER, -1)
+        activeChannelNumber = if (requestedChannel > 0) requestedChannel else app.prefs.lastWatchedChannel
+
+        guideAdapter = ChannelGuideAdapter { selectedIndex ->
+            closeChannelGuide()
+            tuneToChannel(selectedIndex, showOsd = true)
+        }
+        binding.rvChannelGuide.layoutManager = LinearLayoutManager(this)
+        binding.rvChannelGuide.adapter = guideAdapter
 
         binding.btnEmptyRescan.setOnClickListener {
             app.mediaLibrary.triggerScan(eventMessage = "Buscando videos…")
@@ -184,6 +196,7 @@ class LiveTvActivity : AppCompatActivity() {
         channels = built
 
         if (channels.isEmpty()) {
+            closeChannelGuide()
             binding.emptyStateContainer.visibility = View.VISIBLE
             binding.playerView.visibility = View.GONE
             binding.osdContainer.visibility = View.GONE
@@ -250,6 +263,33 @@ class LiveTvActivity : AppCompatActivity() {
         }
     }
 
+    private fun openChannelGuide() {
+        if (channels.isEmpty() || isGuideOpen) return
+        isGuideOpen = true
+
+        uiHandler.removeCallbacks(hideOsdRunnable)
+        binding.osdContainer.visibility = View.GONE
+
+        binding.txtGuideChannelCount.text = "${channels.size} EN VIVO"
+        guideAdapter.submit(channels, currentChannelIndex)
+        binding.channelGuideDrawer.visibility = View.VISIBLE
+        binding.rvChannelGuide.scrollToPosition(currentChannelIndex)
+        binding.rvChannelGuide.post {
+            val vh = binding.rvChannelGuide.findViewHolderForAdapterPosition(currentChannelIndex)
+            if (vh != null) {
+                vh.itemView.requestFocus()
+            } else {
+                binding.rvChannelGuide.requestFocus()
+            }
+        }
+    }
+
+    private fun closeChannelGuide() {
+        if (!isGuideOpen) return
+        isGuideOpen = false
+        binding.channelGuideDrawer.visibility = View.GONE
+    }
+
     private fun updateOsdMetadata(channel: LiveChannel, videoIndex: Int) {
         val currentVideo = channel.videos.getOrNull(videoIndex) ?: channel.videos.firstOrNull()
         val nextVideo = if (channel.videos.size > 1) {
@@ -297,6 +337,7 @@ class LiveTvActivity : AppCompatActivity() {
 
     private fun handleNumericDigit(digit: Char) {
         if (channels.isEmpty()) return
+        if (isGuideOpen) closeChannelGuide()
 
         uiHandler.removeCallbacks(commitNumericZapRunnable)
         if (numericBuffer.length >= 2) {
@@ -310,7 +351,6 @@ class LiveTvActivity : AppCompatActivity() {
         val maxChannels = channels.size
         val enteredSoFar = numericBuffer.toString().toIntOrNull() ?: 0
 
-        // If 2 digits entered, or if no valid 2-digit channel can start with this first digit, zap immediately
         val canHaveSecondDigit = numericBuffer.length == 1 && (enteredSoFar * 10) <= maxChannels && enteredSoFar > 0
         if (!canHaveSecondDigit) {
             uiHandler.postDelayed(commitNumericZapRunnable, 220L)
@@ -338,7 +378,6 @@ class LiveTvActivity : AppCompatActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        // When empty state is visible, let normal D-Pad focus handle Rescan / Back buttons
         if (channels.isEmpty()) {
             return super.dispatchKeyEvent(event)
         }
@@ -350,7 +389,25 @@ class LiveTvActivity : AppCompatActivity() {
             return true
         }
 
-        // 2. Allow numeric zapping, channel up/down, OSD info, and Back
+        // 2. When MagisTV Channel Guide Drawer is open, let D-Pad UP/DOWN/OK navigate it; BACK closes it
+        if (isGuideOpen) {
+            if (keyCode == KeyEvent.KEYCODE_BACK) {
+                if (event.action == KeyEvent.ACTION_DOWN) {
+                    closeChannelGuide()
+                }
+                return true
+            }
+            val digit = keyCodeToDigit(keyCode)
+            if (digit != null) {
+                if (event.action == KeyEvent.ACTION_DOWN) {
+                    handleNumericDigit(digit)
+                }
+                return true
+            }
+            return super.dispatchKeyEvent(event)
+        }
+
+        // 3. Fullscreen Live TV Controls: channel up/down, numeric zap, OK for MagisTV guide, INFO for OSD
         if (event.action == KeyEvent.ACTION_DOWN) {
             when (keyCode) {
                 KeyEvent.KEYCODE_DPAD_UP,
@@ -366,8 +423,13 @@ class LiveTvActivity : AppCompatActivity() {
                 }
 
                 KeyEvent.KEYCODE_DPAD_CENTER,
-                KeyEvent.KEYCODE_ENTER,
-                KeyEvent.KEYCODE_INFO -> {
+                KeyEvent.KEYCODE_ENTER -> {
+                    openChannelGuide()
+                    return true
+                }
+
+                KeyEvent.KEYCODE_INFO,
+                KeyEvent.KEYCODE_MENU -> {
                     showOsdBanner()
                     return true
                 }
@@ -393,6 +455,7 @@ class LiveTvActivity : AppCompatActivity() {
                 keyCode == KeyEvent.KEYCODE_DPAD_CENTER ||
                 keyCode == KeyEvent.KEYCODE_ENTER ||
                 keyCode == KeyEvent.KEYCODE_INFO ||
+                keyCode == KeyEvent.KEYCODE_MENU ||
                 keyCodeToDigit(keyCode) != null
             ) {
                 return true
@@ -440,6 +503,7 @@ class LiveTvActivity : AppCompatActivity() {
     }
 
     companion object {
+        const val EXTRA_CHANNEL_NUMBER = "extra_channel_number"
         private const val OSD_DISPLAY_DURATION_MS = 3_000L
         private const val NUMERIC_ZAP_DELAY_MS = 1_100L
     }

@@ -1,23 +1,39 @@
 [
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_pill_usb.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/bg_pill_usb.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_ic_app_icon.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\ic_app_icon.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_tv_button.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/selector_tv_button.xml"
+        "merged": "com.localstream.tv.app-debug-36:/layout_item_folder_card.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/item_folder_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_selector_tv_button_primary.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\selector_tv_button_primary.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\ic_settings.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/layout_activity_pin_gate.xml.flat",
         "source": "com.localstream.tv.app-main-38:/layout/activity_pin_gate.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/layout_activity_vod_player.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_player.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_ic_vod_movies.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\ic_vod_movies.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/layout_activity_setup_wizard.xml.flat",
         "source": "com.localstream.tv.app-main-38:/layout/activity_setup_wizard.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_selector_pin_slot.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\selector_pin_slot.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_main.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/layout_item_category_row.xml.flat",
@@ -28,12 +44,24 @@
         "source": "com.localstream.tv.app-main-38:/drawable/bg_pill_live.xml"
     },
     {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_chip_tab.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/selector_chip_tab.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_setup_wizard.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_setup_wizard.xml"
+    },
+    {
         "merged": "com.localstream.tv.app-debug-36:/layout_activity_live_tv.xml.flat",
         "source": "com.localstream.tv.app-main-38:/layout/activity_live_tv.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_vod_movies.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/ic_vod_movies.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_item_manual_channel.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_manual_channel.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_pill_zap.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_pill_zap.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/drawable_selector_pin_slot.xml.flat",
@@ -44,24 +72,24 @@
         "source": "com.localstream.tv.app-main-38:/drawable/ic_live_tv.xml"
     },
     {
+        "merged": "com.localstream.tv.app-debug-36:/layout_item_live_channel_card.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/item_live_channel_card.xml"
+    },
+    {
         "merged": "com.localstream.tv.app-debug-36:/drawable_bg_pill_zap.xml.flat",
         "source": "com.localstream.tv.app-main-38:/drawable/bg_pill_zap.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_settings.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/ic_settings.xml"
-    },
-    {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_refresh.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/ic_refresh.xml"
+        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_guide_row.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/selector_guide_row.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/drawable_tv_banner.xml.flat",
         "source": "com.localstream.tv.app-main-38:/drawable/tv_banner.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_app_icon.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/ic_app_icon.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_pin_gate.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_pin_gate.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/drawable_bg_screen_gradient.xml.flat",
@@ -72,24 +100,24 @@
         "source": "com.localstream.tv.app-main-38:/drawable/selector_tv_button_primary.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/layout_item_manual_channel.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/layout/item_manual_channel.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_thumb_placeholder.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_thumb_placeholder.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_video_card.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/selector_video_card.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_pill_live.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_pill_live.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/drawable_selector_tv_card.xml.flat",
         "source": "com.localstream.tv.app-main-38:/drawable/selector_tv_card.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_pill_duration.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/drawable/bg_pill_duration.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_screen_gradient.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_screen_gradient.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/layout_activity_vod_catalog.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_catalog.xml"
+        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_hero_scrim.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/bg_hero_scrim.xml"
     },
     {
         "merged": "com.localstream.tv.app-debug-36:/drawable_bg_osd_panel.xml.flat",
@@ -100,11 +128,123 @@
         "source": "com.localstream.tv.app-main-38:/layout/activity_main.xml"
     },
     {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_selector_tv_card.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\selector_tv_card.xml"
+    },
+    {
         "merged": "com.localstream.tv.app-debug-36:/drawable_bg_thumb_placeholder.xml.flat",
         "source": "com.localstream.tv.app-main-38:/drawable/bg_thumb_placeholder.xml"
     },
     {
-        "merged": "com.localstream.tv.app-debug-36:/layout_item_video_card.xml.flat",
-        "source": "com.localstream.tv.app-main-38:/layout/item_video_card.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_tv_banner.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\tv_banner.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_ic_refresh.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\ic_refresh.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_vod_player.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_vod_player.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_home.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_tv_button.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/selector_tv_button.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/layout_activity_vod_player.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_player.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/layout_item_category_chip.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/item_category_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_item_video_card.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_video_card.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_folder.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/ic_folder.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_hero_card.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/bg_hero_card.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_vod_movies.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/ic_vod_movies.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_ic_live_tv.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\ic_live_tv.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_osd_panel.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_osd_panel.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_live_tv.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_live_tv.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_selector_tv_button.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\selector_tv_button.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_pill_usb.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_pill_usb.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/layout_item_video_grid_card.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/item_video_grid_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_activity_vod_catalog.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_vod_catalog.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_selector_video_card.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\selector_video_card.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_play.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_ic_app_icon.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/ic_app_icon.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_sidebar.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/bg_sidebar.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_video_card.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/selector_video_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\layout_item_category_row.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_category_row.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/layout_item_guide_channel.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/layout/item_guide_channel.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_selector_sidebar_item.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/selector_sidebar_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-debug-36:\\drawable_bg_pill_duration.xml.flat",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\drawable\\bg_pill_duration.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-debug-36:/drawable_bg_pill_channel_num.xml.flat",
+        "source": "com.localstream.tv.app-main-38:/drawable/bg_pill_channel_num.xml"
     }
 ]

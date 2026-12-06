@@ -5,11 +5,16 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.TextClock;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.localstream.tv.R;
@@ -28,16 +33,49 @@ public final class ActivityMainBinding implements ViewBinding {
   public final Button btnGrantPermission;
 
   @NonNull
-  public final Button btnRescan;
+  public final Button btnHeroBrowseVod;
 
   @NonNull
-  public final Button btnSettings;
+  public final Button btnHeroWatchLive;
 
   @NonNull
-  public final LinearLayout cardLiveTv;
+  public final FrameLayout heroBanner;
 
   @NonNull
-  public final LinearLayout cardVod;
+  public final LinearLayout homeEmptyHint;
+
+  @NonNull
+  public final LinearLayout homeLiveSection;
+
+  @NonNull
+  public final ImageView imgHeroBackdrop;
+
+  @NonNull
+  public final LinearLayout navFolders;
+
+  @NonNull
+  public final LinearLayout navHome;
+
+  @NonNull
+  public final LinearLayout navLiveTv;
+
+  @NonNull
+  public final LinearLayout navRescan;
+
+  @NonNull
+  public final LinearLayout navSettings;
+
+  @NonNull
+  public final LinearLayout navVideos;
+
+  @NonNull
+  public final LinearLayout paneFolders;
+
+  @NonNull
+  public final NestedScrollView paneHome;
+
+  @NonNull
+  public final LinearLayout paneVideos;
 
   @NonNull
   public final LinearLayout permissionBanner;
@@ -49,33 +87,118 @@ public final class ActivityMainBinding implements ViewBinding {
   public final LinearLayout rootContainer;
 
   @NonNull
-  public final TextView txtLiveSubtitle;
+  public final RecyclerView rvCategoryChips;
+
+  @NonNull
+  public final RecyclerView rvFoldersGrid;
+
+  @NonNull
+  public final RecyclerView rvHomeCategories;
+
+  @NonNull
+  public final RecyclerView rvHomeLiveChannels;
+
+  @NonNull
+  public final RecyclerView rvVodGrid;
+
+  @NonNull
+  public final LinearLayout sidebarContainer;
+
+  @NonNull
+  public final TextClock txtClock;
+
+  @NonNull
+  public final TextView txtFoldersEmpty;
+
+  @NonNull
+  public final TextView txtFoldersSourceInfo;
+
+  @NonNull
+  public final TextView txtHeroCategory;
+
+  @NonNull
+  public final TextView txtHeroLiveBadge;
+
+  @NonNull
+  public final TextView txtHeroSubtitle;
+
+  @NonNull
+  public final TextView txtHeroTitle;
+
+  @NonNull
+  public final TextView txtHomeLiveHint;
+
+  @NonNull
+  public final TextView txtSectionTitle;
+
+  @NonNull
+  public final TextView txtSidebarLiveCount;
 
   @NonNull
   public final TextView txtStatusSummary;
 
   @NonNull
-  public final TextView txtVodSubtitle;
+  public final TextView txtVideosEmpty;
 
   private ActivityMainBinding(@NonNull LinearLayout rootView, @NonNull TextView badgeUsb,
-      @NonNull Button btnGrantPermission, @NonNull Button btnRescan, @NonNull Button btnSettings,
-      @NonNull LinearLayout cardLiveTv, @NonNull LinearLayout cardVod,
+      @NonNull Button btnGrantPermission, @NonNull Button btnHeroBrowseVod,
+      @NonNull Button btnHeroWatchLive, @NonNull FrameLayout heroBanner,
+      @NonNull LinearLayout homeEmptyHint, @NonNull LinearLayout homeLiveSection,
+      @NonNull ImageView imgHeroBackdrop, @NonNull LinearLayout navFolders,
+      @NonNull LinearLayout navHome, @NonNull LinearLayout navLiveTv,
+      @NonNull LinearLayout navRescan, @NonNull LinearLayout navSettings,
+      @NonNull LinearLayout navVideos, @NonNull LinearLayout paneFolders,
+      @NonNull NestedScrollView paneHome, @NonNull LinearLayout paneVideos,
       @NonNull LinearLayout permissionBanner, @NonNull ProgressBar progressScan,
-      @NonNull LinearLayout rootContainer, @NonNull TextView txtLiveSubtitle,
-      @NonNull TextView txtStatusSummary, @NonNull TextView txtVodSubtitle) {
+      @NonNull LinearLayout rootContainer, @NonNull RecyclerView rvCategoryChips,
+      @NonNull RecyclerView rvFoldersGrid, @NonNull RecyclerView rvHomeCategories,
+      @NonNull RecyclerView rvHomeLiveChannels, @NonNull RecyclerView rvVodGrid,
+      @NonNull LinearLayout sidebarContainer, @NonNull TextClock txtClock,
+      @NonNull TextView txtFoldersEmpty, @NonNull TextView txtFoldersSourceInfo,
+      @NonNull TextView txtHeroCategory, @NonNull TextView txtHeroLiveBadge,
+      @NonNull TextView txtHeroSubtitle, @NonNull TextView txtHeroTitle,
+      @NonNull TextView txtHomeLiveHint, @NonNull TextView txtSectionTitle,
+      @NonNull TextView txtSidebarLiveCount, @NonNull TextView txtStatusSummary,
+      @NonNull TextView txtVideosEmpty) {
     this.rootView = rootView;
     this.badgeUsb = badgeUsb;
     this.btnGrantPermission = btnGrantPermission;
-    this.btnRescan = btnRescan;
-    this.btnSettings = btnSettings;
-    this.cardLiveTv = cardLiveTv;
-    this.cardVod = cardVod;
+    this.btnHeroBrowseVod = btnHeroBrowseVod;
+    this.btnHeroWatchLive = btnHeroWatchLive;
+    this.heroBanner = heroBanner;
+    this.homeEmptyHint = homeEmptyHint;
+    this.homeLiveSection = homeLiveSection;
+    this.imgHeroBackdrop = imgHeroBackdrop;
+    this.navFolders = navFolders;
+    this.navHome = navHome;
+    this.navLiveTv = navLiveTv;
+    this.navRescan = navRescan;
+    this.navSettings = navSettings;
+    this.navVideos = navVideos;
+    this.paneFolders = paneFolders;
+    this.paneHome = paneHome;
+    this.paneVideos = paneVideos;
     this.permissionBanner = permissionBanner;
     this.progressScan = progressScan;
     this.rootContainer = rootContainer;
-    this.txtLiveSubtitle = txtLiveSubtitle;
+    this.rvCategoryChips = rvCategoryChips;
+    this.rvFoldersGrid = rvFoldersGrid;
+    this.rvHomeCategories = rvHomeCategories;
+    this.rvHomeLiveChannels = rvHomeLiveChannels;
+    this.rvVodGrid = rvVodGrid;
+    this.sidebarContainer = sidebarContainer;
+    this.txtClock = txtClock;
+    this.txtFoldersEmpty = txtFoldersEmpty;
+    this.txtFoldersSourceInfo = txtFoldersSourceInfo;
+    this.txtHeroCategory = txtHeroCategory;
+    this.txtHeroLiveBadge = txtHeroLiveBadge;
+    this.txtHeroSubtitle = txtHeroSubtitle;
+    this.txtHeroTitle = txtHeroTitle;
+    this.txtHomeLiveHint = txtHomeLiveHint;
+    this.txtSectionTitle = txtSectionTitle;
+    this.txtSidebarLiveCount = txtSidebarLiveCount;
     this.txtStatusSummary = txtStatusSummary;
-    this.txtVodSubtitle = txtVodSubtitle;
+    this.txtVideosEmpty = txtVideosEmpty;
   }
 
   @Override
@@ -117,27 +240,93 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.btnRescan;
-      Button btnRescan = ViewBindings.findChildViewById(rootView, id);
-      if (btnRescan == null) {
+      id = R.id.btnHeroBrowseVod;
+      Button btnHeroBrowseVod = ViewBindings.findChildViewById(rootView, id);
+      if (btnHeroBrowseVod == null) {
         break missingId;
       }
 
-      id = R.id.btnSettings;
-      Button btnSettings = ViewBindings.findChildViewById(rootView, id);
-      if (btnSettings == null) {
+      id = R.id.btnHeroWatchLive;
+      Button btnHeroWatchLive = ViewBindings.findChildViewById(rootView, id);
+      if (btnHeroWatchLive == null) {
         break missingId;
       }
 
-      id = R.id.cardLiveTv;
-      LinearLayout cardLiveTv = ViewBindings.findChildViewById(rootView, id);
-      if (cardLiveTv == null) {
+      id = R.id.heroBanner;
+      FrameLayout heroBanner = ViewBindings.findChildViewById(rootView, id);
+      if (heroBanner == null) {
         break missingId;
       }
 
-      id = R.id.cardVod;
-      LinearLayout cardVod = ViewBindings.findChildViewById(rootView, id);
-      if (cardVod == null) {
+      id = R.id.homeEmptyHint;
+      LinearLayout homeEmptyHint = ViewBindings.findChildViewById(rootView, id);
+      if (homeEmptyHint == null) {
+        break missingId;
+      }
+
+      id = R.id.homeLiveSection;
+      LinearLayout homeLiveSection = ViewBindings.findChildViewById(rootView, id);
+      if (homeLiveSection == null) {
+        break missingId;
+      }
+
+      id = R.id.imgHeroBackdrop;
+      ImageView imgHeroBackdrop = ViewBindings.findChildViewById(rootView, id);
+      if (imgHeroBackdrop == null) {
+        break missingId;
+      }
+
+      id = R.id.navFolders;
+      LinearLayout navFolders = ViewBindings.findChildViewById(rootView, id);
+      if (navFolders == null) {
+        break missingId;
+      }
+
+      id = R.id.navHome;
+      LinearLayout navHome = ViewBindings.findChildViewById(rootView, id);
+      if (navHome == null) {
+        break missingId;
+      }
+
+      id = R.id.navLiveTv;
+      LinearLayout navLiveTv = ViewBindings.findChildViewById(rootView, id);
+      if (navLiveTv == null) {
+        break missingId;
+      }
+
+      id = R.id.navRescan;
+      LinearLayout navRescan = ViewBindings.findChildViewById(rootView, id);
+      if (navRescan == null) {
+        break missingId;
+      }
+
+      id = R.id.navSettings;
+      LinearLayout navSettings = ViewBindings.findChildViewById(rootView, id);
+      if (navSettings == null) {
+        break missingId;
+      }
+
+      id = R.id.navVideos;
+      LinearLayout navVideos = ViewBindings.findChildViewById(rootView, id);
+      if (navVideos == null) {
+        break missingId;
+      }
+
+      id = R.id.paneFolders;
+      LinearLayout paneFolders = ViewBindings.findChildViewById(rootView, id);
+      if (paneFolders == null) {
+        break missingId;
+      }
+
+      id = R.id.paneHome;
+      NestedScrollView paneHome = ViewBindings.findChildViewById(rootView, id);
+      if (paneHome == null) {
+        break missingId;
+      }
+
+      id = R.id.paneVideos;
+      LinearLayout paneVideos = ViewBindings.findChildViewById(rootView, id);
+      if (paneVideos == null) {
         break missingId;
       }
 
@@ -155,9 +344,99 @@ public final class ActivityMainBinding implements ViewBinding {
 
       LinearLayout rootContainer = (LinearLayout) rootView;
 
-      id = R.id.txtLiveSubtitle;
-      TextView txtLiveSubtitle = ViewBindings.findChildViewById(rootView, id);
-      if (txtLiveSubtitle == null) {
+      id = R.id.rvCategoryChips;
+      RecyclerView rvCategoryChips = ViewBindings.findChildViewById(rootView, id);
+      if (rvCategoryChips == null) {
+        break missingId;
+      }
+
+      id = R.id.rvFoldersGrid;
+      RecyclerView rvFoldersGrid = ViewBindings.findChildViewById(rootView, id);
+      if (rvFoldersGrid == null) {
+        break missingId;
+      }
+
+      id = R.id.rvHomeCategories;
+      RecyclerView rvHomeCategories = ViewBindings.findChildViewById(rootView, id);
+      if (rvHomeCategories == null) {
+        break missingId;
+      }
+
+      id = R.id.rvHomeLiveChannels;
+      RecyclerView rvHomeLiveChannels = ViewBindings.findChildViewById(rootView, id);
+      if (rvHomeLiveChannels == null) {
+        break missingId;
+      }
+
+      id = R.id.rvVodGrid;
+      RecyclerView rvVodGrid = ViewBindings.findChildViewById(rootView, id);
+      if (rvVodGrid == null) {
+        break missingId;
+      }
+
+      id = R.id.sidebarContainer;
+      LinearLayout sidebarContainer = ViewBindings.findChildViewById(rootView, id);
+      if (sidebarContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.txtClock;
+      TextClock txtClock = ViewBindings.findChildViewById(rootView, id);
+      if (txtClock == null) {
+        break missingId;
+      }
+
+      id = R.id.txtFoldersEmpty;
+      TextView txtFoldersEmpty = ViewBindings.findChildViewById(rootView, id);
+      if (txtFoldersEmpty == null) {
+        break missingId;
+      }
+
+      id = R.id.txtFoldersSourceInfo;
+      TextView txtFoldersSourceInfo = ViewBindings.findChildViewById(rootView, id);
+      if (txtFoldersSourceInfo == null) {
+        break missingId;
+      }
+
+      id = R.id.txtHeroCategory;
+      TextView txtHeroCategory = ViewBindings.findChildViewById(rootView, id);
+      if (txtHeroCategory == null) {
+        break missingId;
+      }
+
+      id = R.id.txtHeroLiveBadge;
+      TextView txtHeroLiveBadge = ViewBindings.findChildViewById(rootView, id);
+      if (txtHeroLiveBadge == null) {
+        break missingId;
+      }
+
+      id = R.id.txtHeroSubtitle;
+      TextView txtHeroSubtitle = ViewBindings.findChildViewById(rootView, id);
+      if (txtHeroSubtitle == null) {
+        break missingId;
+      }
+
+      id = R.id.txtHeroTitle;
+      TextView txtHeroTitle = ViewBindings.findChildViewById(rootView, id);
+      if (txtHeroTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.txtHomeLiveHint;
+      TextView txtHomeLiveHint = ViewBindings.findChildViewById(rootView, id);
+      if (txtHomeLiveHint == null) {
+        break missingId;
+      }
+
+      id = R.id.txtSectionTitle;
+      TextView txtSectionTitle = ViewBindings.findChildViewById(rootView, id);
+      if (txtSectionTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.txtSidebarLiveCount;
+      TextView txtSidebarLiveCount = ViewBindings.findChildViewById(rootView, id);
+      if (txtSidebarLiveCount == null) {
         break missingId;
       }
 
@@ -167,15 +446,20 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.txtVodSubtitle;
-      TextView txtVodSubtitle = ViewBindings.findChildViewById(rootView, id);
-      if (txtVodSubtitle == null) {
+      id = R.id.txtVideosEmpty;
+      TextView txtVideosEmpty = ViewBindings.findChildViewById(rootView, id);
+      if (txtVideosEmpty == null) {
         break missingId;
       }
 
       return new ActivityMainBinding((LinearLayout) rootView, badgeUsb, btnGrantPermission,
-          btnRescan, btnSettings, cardLiveTv, cardVod, permissionBanner, progressScan,
-          rootContainer, txtLiveSubtitle, txtStatusSummary, txtVodSubtitle);
+          btnHeroBrowseVod, btnHeroWatchLive, heroBanner, homeEmptyHint, homeLiveSection,
+          imgHeroBackdrop, navFolders, navHome, navLiveTv, navRescan, navSettings, navVideos,
+          paneFolders, paneHome, paneVideos, permissionBanner, progressScan, rootContainer,
+          rvCategoryChips, rvFoldersGrid, rvHomeCategories, rvHomeLiveChannels, rvVodGrid,
+          sidebarContainer, txtClock, txtFoldersEmpty, txtFoldersSourceInfo, txtHeroCategory,
+          txtHeroLiveBadge, txtHeroSubtitle, txtHeroTitle, txtHomeLiveHint, txtSectionTitle,
+          txtSidebarLiveCount, txtStatusSummary, txtVideosEmpty);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

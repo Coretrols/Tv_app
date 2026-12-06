@@ -5,22 +5,27 @@ import com.localstream.tv.data.AssignmentMode
 import com.localstream.tv.data.LiveChannel
 import com.localstream.tv.data.LivePlaybackPoint
 import com.localstream.tv.data.VideoCategory
+import java.security.SecureRandom
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.random.Random
 
 object LiveScheduleEngine {
 
     private const val SEED_BASE = 0x517CC1B727220A95L
     private const val SEED_MULTIPLIER = 7919L
+    private const val EDGE_MARGIN_MS = 3_000L
+
+    private data class ChannelClockState(
+        val basePlaylistPosMs: Long,
+        val anchorRealtimeMs: Long,
+        val playlistSignature: String
+    )
+
+    private val secureRandom = SecureRandom()
+    private val channelClocks = ConcurrentHashMap<Int, ChannelClockState>()
 
     /**
      * Builds exactly [channelCount] simulated linear TV channels from the discovered categories.
-     *
-     * - In MANUAL mode, each channel uses its user-assigned category when available (falling back
-     *   to automatic assignment if unassigned or unplugged).
-     * - When categories >= channels, each channel receives a distinct category.
-     * - When categories < channels, categories are distributed across all N channels and shuffled
-     *   using a deterministic per-channel seed so each channel carries distinct programming while
-     *   remaining 100% consistent across channel switches.
      */
     fun buildChannels(
         channelCount: Int,
@@ -76,11 +81,13 @@ object LiveScheduleEngine {
     }
 
     /**
-     * Computes the exact video index and millisecond offset for a live channel at [elapsedRealtimeMs]
-     * using `posicionActual = tiempoTranscurrido % T_total`.
+     * Resolves the exact current live video and millisecond offset for [channel] at [elapsedRealtimeMs].
      *
-     * Because this calculation is purely deterministic from the monotonic clock, inactive channels
-     * consume zero CPU/memory in the background while advancing in real time.
+     * - The first time a channel is initialized, it picks a genuinely random starting instant inside
+     *   its total playlist duration (`0 .. T_total`), independent from other channels.
+     * - On every subsequent call or channel switch, it computes:
+     *   `posicionActual = (basePlaylistPosMs + (now - anchorRealtimeMs)) % T_total`
+     *   guaranteeing that time spent on other channels is added with exact millisecond precision.
      */
     fun resolvePlaybackPoint(
         channel: LiveChannel,
@@ -89,7 +96,96 @@ object LiveScheduleEngine {
         val totalDuration = channel.totalDurationMs
         if (totalDuration <= 0L || channel.videos.isEmpty()) return null
 
-        var remaining = ((elapsedRealtimeMs % totalDuration) + totalDuration) % totalDuration
+        val state = getOrCreateClockState(channel, elapsedRealtimeMs)
+        val elapsedSinceAnchor = (elapsedRealtimeMs - state.anchorRealtimeMs).coerceAtLeast(0L)
+        val currentPlaylistPos = floorMod(state.basePlaylistPosMs + elapsedSinceAnchor, totalDuration)
+
+        return mapPlaylistPositionToPoint(channel, currentPlaylistPos)
+    }
+
+    /**
+     * Synchronizes a channel's live clock anchor to its exact observed ExoPlayer playback point
+     * right as the user leaves the channel (or exits Live TV). When the user returns later after
+     * duration `Δt`, playback resumes at `observedPoint + Δt` (wrapping seamlessly across videos).
+     */
+    fun syncChannelPosition(
+        channel: LiveChannel,
+        currentVideoIndex: Int,
+        currentVideoPositionMs: Long,
+        elapsedRealtimeMs: Long = SystemClock.elapsedRealtime()
+    ) {
+        val totalDuration = channel.totalDurationMs
+        if (totalDuration <= 0L || channel.videos.isEmpty()) return
+        if (currentVideoIndex !in channel.videos.indices) return
+
+        var playlistPos = 0L
+        for (i in 0 until currentVideoIndex) {
+            playlistPos += channel.videos[i].durationMs
+        }
+        val clampedVideoPos = currentVideoPositionMs.coerceIn(0L, channel.videos[currentVideoIndex].durationMs)
+        playlistPos = floorMod(playlistPos + clampedVideoPos, totalDuration)
+
+        channelClocks[channel.number] = ChannelClockState(
+            basePlaylistPosMs = playlistPos,
+            anchorRealtimeMs = elapsedRealtimeMs,
+            playlistSignature = buildPlaylistSignature(channel)
+        )
+    }
+
+    /**
+     * Clears in-memory channel clocks (used by unit tests).
+     */
+    fun resetClocks() {
+        channelClocks.clear()
+    }
+
+    private fun getOrCreateClockState(
+        channel: LiveChannel,
+        elapsedRealtimeMs: Long
+    ): ChannelClockState {
+        val signature = buildPlaylistSignature(channel)
+        val existing = channelClocks[channel.number]
+        if (existing != null && existing.playlistSignature == signature) {
+            return existing
+        }
+
+        val randomStartMs = pickRandomStartOffsetMs(channel.totalDurationMs)
+        val created = ChannelClockState(
+            basePlaylistPosMs = randomStartMs,
+            anchorRealtimeMs = elapsedRealtimeMs,
+            playlistSignature = signature
+        )
+        val previous = channelClocks.putIfAbsent(channel.number, created)
+        return if (previous != null && previous.playlistSignature == signature) {
+            previous
+        } else {
+            channelClocks[channel.number] = created
+            created
+        }
+    }
+
+    private fun pickRandomStartOffsetMs(totalDurationMs: Long): Long {
+        if (totalDurationMs <= 1L) return 0L
+        // Avoid landing right at 00:00..00:03 or the final 3s when possible so random live entry is unmistakable
+        return if (totalDurationMs > EDGE_MARGIN_MS * 3L) {
+            val span = totalDurationMs - (EDGE_MARGIN_MS * 2L)
+            EDGE_MARGIN_MS + nextRandomLong(span)
+        } else {
+            nextRandomLong(totalDurationMs)
+        }
+    }
+
+    private fun nextRandomLong(bound: Long): Long {
+        if (bound <= 1L) return 0L
+        val raw = secureRandom.nextLong() and Long.MAX_VALUE
+        return raw % bound
+    }
+
+    private fun mapPlaylistPositionToPoint(
+        channel: LiveChannel,
+        playlistPosMs: Long
+    ): LivePlaybackPoint {
+        var remaining = playlistPosMs
         for ((index, video) in channel.videos.withIndex()) {
             if (remaining < video.durationMs) {
                 return LivePlaybackPoint(
@@ -100,11 +196,23 @@ object LiveScheduleEngine {
             }
             remaining -= video.durationMs
         }
-
         return LivePlaybackPoint(
             videoIndex = 0,
             video = channel.videos.first(),
             positionMs = 0L
         )
+    }
+
+    private fun buildPlaylistSignature(channel: LiveChannel): String {
+        val sb = StringBuilder()
+        sb.append(channel.number).append(':')
+        for (v in channel.videos) {
+            sb.append(v.id).append('#').append(v.durationMs).append(';')
+        }
+        return sb.toString()
+    }
+
+    private fun floorMod(value: Long, modulus: Long): Long {
+        return ((value % modulus) + modulus) % modulus
     }
 }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Left-to-right cinematic vignette -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="0"
+                android:startColor="#F20D0B16"
+                android:centerColor="#B80D0B16"
+                android:endColor="#220D0B16" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+    <!-- Bottom vignette -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="90"
+                android:startColor="#E60C0B14"
+                android:centerColor="#330C0B14"
+                android:endColor="#00000000" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>

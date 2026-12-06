@@ -14,14 +14,28 @@
         android:paddingEnd="44dp"
         android:paddingBottom="32dp">
 
-        <TextView
-            android:id="@+id/txtWizardTitle"
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Configuración Inicial"
-            android:textColor="@color/tv_text_primary"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="LocalStreamTV"
+                android:src="@drawable/ic_app_icon" />
+
+            <TextView
+                android:id="@+id/txtWizardTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Configuración Inicial"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/txtWizardSubtitle"

@@ -2,9 +2,9 @@
 <resources>
     <style name="Theme.LocalStreamTV" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/tv_bg_dark</item>
-        <item name="colorPrimary">@color/tv_accent_cyan</item>
+        <item name="colorPrimary">@color/tv_accent_orange</item>
         <item name="colorPrimaryDark">@color/tv_bg_dark</item>
-        <item name="colorAccent">@color/tv_accent_cyan</item>
+        <item name="colorAccent">@color/tv_accent_orange</item>
         <item name="android:textColorPrimary">@color/tv_text_primary</item>
         <item name="android:textColorSecondary">@color/tv_text_secondary</item>
         <item name="android:windowFullscreen">true</item>
@@ -14,12 +14,12 @@
     <style name="TvButton">
         <item name="android:background">@drawable/selector_tv_button</item>
         <item name="android:textColor">@color/tv_text_primary</item>
-        <item name="android:textSize">15sp</item>
+        <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:paddingStart">20dp</item>
-        <item name="android:paddingEnd">20dp</item>
-        <item name="android:paddingTop">12dp</item>
-        <item name="android:paddingBottom">12dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
         <item name="android:gravity">center</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
@@ -28,7 +28,20 @@
 
     <style name="TvButtonPrimary" parent="TvButton">
         <item name="android:background">@drawable/selector_tv_button_primary</item>
-        <item name="android:textColor">#06101C</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+    <style name="TvSidebarItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">46dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:background">@drawable/selector_sidebar_item</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:orientation">horizontal</item>
     </style>
 
     <style name="TvPinKey">

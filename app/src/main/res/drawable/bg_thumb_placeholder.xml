@@ -2,13 +2,16 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
-            <solid android:color="#1E293B" />
+            <gradient
+                android:angle="315"
+                android:startColor="#1E1B30"
+                android:endColor="#2D2342" />
             <corners android:radius="8dp" />
         </shape>
     </item>
     <item
         android:drawable="@drawable/ic_vod_movies"
         android:gravity="center"
-        android:width="44dp"
-        android:height="44dp" />
+        android:width="40dp"
+        android:height="40dp" />
 </layer-list>

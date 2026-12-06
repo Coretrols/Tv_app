@@ -4,6 +4,50 @@
         "source": "com.localstream.tv.app-main-38:/layout/activity_main.xml"
     },
     {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_guide_channel.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_guide_channel.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\item_category_row.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_category_row.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_vod_player.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_vod_player.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_category_chip.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_category_chip.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_vod_catalog.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_vod_catalog.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_live_channel_card.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_live_channel_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\item_video_card.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_video_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\item_manual_channel.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\item_manual_channel.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_pin_gate.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_pin_gate.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_folder_card.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_folder_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_setup_wizard.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_setup_wizard.xml"
+    },
+    {
         "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_pin_gate.xml",
         "source": "com.localstream.tv.app-main-38:/layout/activity_pin_gate.xml"
     },
@@ -12,24 +56,24 @@
         "source": "com.localstream.tv.app-main-38:/layout/activity_live_tv.xml"
     },
     {
-        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_video_card.xml",
-        "source": "com.localstream.tv.app-main-38:/layout/item_video_card.xml"
-    },
-    {
-        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_vod_catalog.xml",
-        "source": "com.localstream.tv.app-main-38:/layout/activity_vod_catalog.xml"
-    },
-    {
         "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_vod_player.xml",
         "source": "com.localstream.tv.app-main-38:/layout/activity_vod_player.xml"
     },
     {
-        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_category_row.xml",
-        "source": "com.localstream.tv.app-main-38:/layout/item_category_row.xml"
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_live_tv.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_live_tv.xml"
     },
     {
-        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_manual_channel.xml",
-        "source": "com.localstream.tv.app-main-38:/layout/item_manual_channel.xml"
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_video_grid_card.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_video_grid_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-mergeDebugResources-35:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Samir\\.gradle\\daemon\\8.7\\com.localstream.tv.app-main-38:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/item_category_row.xml",
+        "source": "com.localstream.tv.app-main-38:/layout/item_category_row.xml"
     },
     {
         "merged": "com.localstream.tv.app-mergeDebugResources-35:/layout/activity_setup_wizard.xml",

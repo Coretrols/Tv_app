@@ -5,33 +5,33 @@
     android:viewportWidth="320"
     android:viewportHeight="180">
     <path
-        android:fillColor="#0B101D"
+        android:fillColor="#0E0C1A"
         android:pathData="M0,0h320v180h-320z" />
     <path
-        android:fillColor="#141C2F"
-        android:pathData="M0,120L320,60L320,180L0,180Z" />
+        android:fillColor="#1A152E"
+        android:pathData="M0,126L320,52L320,180L0,180Z" />
     <path
-        android:fillColor="#1A243B"
-        android:pathData="M44,44h92c5.5,0 10,4.5 10,10v58c0,5.5 -4.5,10 -10,10H44c-5.5,0 -10,-4.5 -10,-10V54C34,48.5 38.5,44 44,44z" />
+        android:fillColor="#FF6B1A"
+        android:pathData="M42,44h94c5.5,0 10,4.5 10,10v58c0,5.5 -4.5,10 -10,10H42c-5.5,0 -10,-4.5 -10,-10V54C32,48.5 36.5,44 42,44z" />
     <path
-        android:fillColor="#00D4FF"
-        android:pathData="M44,54h92v56H44z" />
+        android:fillColor="#141024"
+        android:pathData="M44,54h90v54H44z" />
     <path
-        android:fillColor="#0B101D"
-        android:pathData="M80,68l26,14 -26,14z" />
+        android:fillColor="#FF3D54"
+        android:pathData="M78,66l26,15 -26,15z" />
     <path
-        android:fillColor="#00D4FF"
+        android:fillColor="#FF6B1A"
         android:pathData="M68,128h44v6H68z" />
     <path
-        android:fillColor="#EF4444"
-        android:pathData="M180,68m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
+        android:fillColor="#FF3D54"
+        android:pathData="M178,66m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0" />
     <path
-        android:fillColor="#F8FAFC"
-        android:pathData="M198,62h86v12h-86z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M196,60h92v12h-92z" />
     <path
-        android:fillColor="#94A3B8"
-        android:pathData="M174,88h110v8h-110z" />
+        android:fillColor="#A6A3B8"
+        android:pathData="M172,88h114v8h-114z" />
     <path
-        android:fillColor="#00D4FF"
-        android:pathData="M174,106h74v6h-74z" />
+        android:fillColor="#FF6B1A"
+        android:pathData="M172,106h82v6h-82z" />
 </vector>

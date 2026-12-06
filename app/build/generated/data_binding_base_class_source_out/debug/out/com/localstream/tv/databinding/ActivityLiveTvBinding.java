@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.media3.ui.PlayerView;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.localstream.tv.R;
@@ -30,6 +31,9 @@ public final class ActivityLiveTvBinding implements ViewBinding {
   public final Button btnEmptyRescan;
 
   @NonNull
+  public final LinearLayout channelGuideDrawer;
+
+  @NonNull
   public final LinearLayout emptyStateContainer;
 
   @NonNull
@@ -40,6 +44,12 @@ public final class ActivityLiveTvBinding implements ViewBinding {
 
   @NonNull
   public final PlayerView playerView;
+
+  @NonNull
+  public final RecyclerView rvChannelGuide;
+
+  @NonNull
+  public final TextView txtGuideChannelCount;
 
   @NonNull
   public final TextView txtOsdCategory;
@@ -60,19 +70,23 @@ public final class ActivityLiveTvBinding implements ViewBinding {
   public final TextView txtZapDigits;
 
   private ActivityLiveTvBinding(@NonNull FrameLayout rootView, @NonNull Button btnEmptyBack,
-      @NonNull Button btnEmptyRescan, @NonNull LinearLayout emptyStateContainer,
-      @NonNull LinearLayout osdContainer, @NonNull ProgressBar osdProgressBar,
-      @NonNull PlayerView playerView, @NonNull TextView txtOsdCategory,
-      @NonNull TextView txtOsdChannelNumber, @NonNull TextView txtOsdNextUp,
-      @NonNull TextView txtOsdTime, @NonNull TextView txtOsdVideoTitle,
-      @NonNull TextView txtZapDigits) {
+      @NonNull Button btnEmptyRescan, @NonNull LinearLayout channelGuideDrawer,
+      @NonNull LinearLayout emptyStateContainer, @NonNull LinearLayout osdContainer,
+      @NonNull ProgressBar osdProgressBar, @NonNull PlayerView playerView,
+      @NonNull RecyclerView rvChannelGuide, @NonNull TextView txtGuideChannelCount,
+      @NonNull TextView txtOsdCategory, @NonNull TextView txtOsdChannelNumber,
+      @NonNull TextView txtOsdNextUp, @NonNull TextView txtOsdTime,
+      @NonNull TextView txtOsdVideoTitle, @NonNull TextView txtZapDigits) {
     this.rootView = rootView;
     this.btnEmptyBack = btnEmptyBack;
     this.btnEmptyRescan = btnEmptyRescan;
+    this.channelGuideDrawer = channelGuideDrawer;
     this.emptyStateContainer = emptyStateContainer;
     this.osdContainer = osdContainer;
     this.osdProgressBar = osdProgressBar;
     this.playerView = playerView;
+    this.rvChannelGuide = rvChannelGuide;
+    this.txtGuideChannelCount = txtGuideChannelCount;
     this.txtOsdCategory = txtOsdCategory;
     this.txtOsdChannelNumber = txtOsdChannelNumber;
     this.txtOsdNextUp = txtOsdNextUp;
@@ -120,6 +134,12 @@ public final class ActivityLiveTvBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.channelGuideDrawer;
+      LinearLayout channelGuideDrawer = ViewBindings.findChildViewById(rootView, id);
+      if (channelGuideDrawer == null) {
+        break missingId;
+      }
+
       id = R.id.emptyStateContainer;
       LinearLayout emptyStateContainer = ViewBindings.findChildViewById(rootView, id);
       if (emptyStateContainer == null) {
@@ -141,6 +161,18 @@ public final class ActivityLiveTvBinding implements ViewBinding {
       id = R.id.playerView;
       PlayerView playerView = ViewBindings.findChildViewById(rootView, id);
       if (playerView == null) {
+        break missingId;
+      }
+
+      id = R.id.rvChannelGuide;
+      RecyclerView rvChannelGuide = ViewBindings.findChildViewById(rootView, id);
+      if (rvChannelGuide == null) {
+        break missingId;
+      }
+
+      id = R.id.txtGuideChannelCount;
+      TextView txtGuideChannelCount = ViewBindings.findChildViewById(rootView, id);
+      if (txtGuideChannelCount == null) {
         break missingId;
       }
 
@@ -181,8 +213,9 @@ public final class ActivityLiveTvBinding implements ViewBinding {
       }
 
       return new ActivityLiveTvBinding((FrameLayout) rootView, btnEmptyBack, btnEmptyRescan,
-          emptyStateContainer, osdContainer, osdProgressBar, playerView, txtOsdCategory,
-          txtOsdChannelNumber, txtOsdNextUp, txtOsdTime, txtOsdVideoTitle, txtZapDigits);
+          channelGuideDrawer, emptyStateContainer, osdContainer, osdProgressBar, playerView,
+          rvChannelGuide, txtGuideChannelCount, txtOsdCategory, txtOsdChannelNumber, txtOsdNextUp,
+          txtOsdTime, txtOsdVideoTitle, txtZapDigits);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
